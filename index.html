@@ -37,7 +37,10 @@ input[type=range]{margin:9px 0 0;height:19px;width:100%;display:block}
 .tabs{background:#edf2f4;border-radius:8px;padding:3px;gap:2px;flex-wrap:wrap}
 .tabs button{flex:1;white-space:nowrap;color:var(--muted);font-size:13px;line-height:1.45;padding:6px 11px;border-radius:6px;font-weight:600}
 .tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #172e3924;color:var(--green)}
-#times{margin-top:9px}
+#times{margin-top:9px;display:grid;grid-template-columns:repeat(5,1fr)}#times button{padding:6px 1px;font-size:12px}
+.costRow .cost,.costRow span:last-child,.crossHead b{overflow-wrap:anywhere}
+@media(max-width:365px){#prices .costRow{grid-template-columns:minmax(90px,1.4fr) minmax(0,1fr) 75px 54px;gap:4px}#prices .costRow .cost{font-size:15px!important}nav .tool{gap:9px}.brand{font-size:14px}}
+@media(max-width:640px){#compare .tablewrap::after{content:"表格较宽时可左右滑动";display:block;padding:5px 4px;font-size:11px;color:#647b85}#compare .pair .tablewrap::after{display:none}}
 select{width:100%;font-size:14px;max-width:100%;padding:9px 10px;border:1px solid #cfdce0;border-radius:7px;background:white;margin-top:7px}
 .line{display:flex;justify-content:space-between;align-items:center;gap:7px;margin:10px 0}.line label{font-weight:400;font-size:13px}
 .settings{margin-top:16px;border-top:1px solid var(--line)}
@@ -304,19 +307,19 @@ footer{font-size:13px;color:var(--muted);margin:22px 0 34px;text-align:center}
 <section id="method" class="block under">
 <h2>计算方法与数据来源</h2>
 <div class="textgrid">
-<div><h3>一段画面可以生成多次</h3><p>每段按 5 秒生成。取用 25 秒通常需要 5 段，每段平均生成 3 次就是 15 次。把生成成功但未采用的版本也算入次数。素材复用时只填当月需要新生成的部分。</p></div>
+<div><h3>一段画面可以生成多次</h3><p>每段按 5 秒生成，不足 5 秒的尾段也按一次完整生成计。取用 25 秒通常需要 5 段，每段平均生成 3 次就是 15 次。把生成成功但未采用的版本也算入次数。素材复用时只填每条平均需要新生成的部分。</p></div>
 <div><h3>哪些画面保留在线上？</h3><p>首帧图生适合场景和过渡镜头。需要特定人物或动作延续的段落可留给万相参考生视频，输入按最多 5 秒计。用授权素材，商品实测和效果展示建议保留实拍。</p></div>
 <div><h3>本地部署用什么设备？</h3><p>建议先试 24GB 显存、64GB 系统内存和 1–2TB SSD，按显卡与整机核对电源、接口和散热。原版 5B 脚本要求至少 24GB，14B 图生官方示例要求 80GB。已有 8GB 卡也可尝试 ComfyUI 内存卸载，耗时需自行测量。</p></div>
 <div><h3>速度与算力租金</h3><p>5B 按 1280×704 或竖屏等面积、121 帧、50 步估算。4090 采用万相图生实测 517 秒，3090 参考第三方 967 秒，两者实现不同。AutoDL 按开机时间付费，默认多留 20% 给启动和空闲，另购磁盘可填入月费。</p></div>
 <div><h3>怎么算平衡点？</h3><p>把每月固定成本差除以每条可省的变动成本，向下取整后加一，得到买卡严格更便宜的首个整数月产量。折旧按购机净额直线分摊，现金回本按购机支出除以每月实际节省，不重复扣折旧。单卡超时的报价只作理论参考。</p></div>
-<div><h3>比较范围</h3><p>默认只算 AI 视频环节。价格采用国内 API 公开原价或官方示例，未计限时优惠和会员折扣。语音、字幕、剪辑、脚本和拍摄等共同成本可另外计入。机箱、电源、主板、内存和硬盘等预留额、电价、功耗、摊销期均为预算假设。</p></div>
+<div><h3>比较范围</h3><p>默认只算 AI 视频环节。价格采用国内 API 公开原价或官方示例，未计限时优惠和会员折扣。例如另做英文配音，百炼北京 CosyVoice v3 Flash 每万字符 1 元，500 个计费字符约 0.05 元。配音、字幕、剪辑和拍摄等可填入共同成本。机箱、电源、主板、内存和硬盘等预留额、电价、功耗、摊销期均为预算假设。</p></div>
 </div>
 <div class="sources">
 <strong>官方报价与测试</strong>
 <div><a href="https://help.aliyun.com/zh/model-studio/wan2-6-i2v-flash">万相 2.6 Flash 图生</a><a href="https://help.aliyun.com/zh/model-studio/wan2-6-r2v-flash">万相 2.6 Flash 参考生</a><a href="https://help.aliyun.com/zh/model-studio/wan2-7-i2v">万相 2.7</a><a href="https://help.aliyun.com/zh/model-studio/kling-v3-video-generation">可灵 3.0</a><a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh&amp;redirect=1">火山方舟 Seedance</a><a href="https://console.volcengine.com/ark/region%3Acn-beijing/docs/upload-real-person-portrait-assets">火山方舟人像授权</a><a href="https://help.aliyun.com/zh/model-studio/model-pricing">百炼语音与视频计费</a></div>
 <div><a href="https://github.com/Wan-Video/Wan2.2">Wan2.2 部署要求</a><a href="https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/assets/comp_effic.png">万相 4090 测试表</a><a href="https://docs.comfy.org/tutorials/video/wan/wan2_2">ComfyUI 卸载</a><a href="https://gomodel.ai/video/rtx-3090">gomodel 第三方 3090 实测</a><a href="https://api.autodl.com/">AutoDL 报价</a><a href="https://www.autodl.com/docs/price/">租卡计费规则</a><a href="https://dir.jd.com/guide/jd-geo-guide-64gb-ddr4-nei-cun-tiao-v1">64GB 内存参考价</a></div>
 </div>
-<p class="note">报价核对日期为 2026 年 12 月 27 日。历史曲线为固定快照，输入的采购价格仅影响测算。计算在浏览器内完成，保存的参数仅供本机当前浏览器使用。</p>
+<p class="note">Seedance 2.6 Flash 样例采用折扣前价格。报价核对日期为 2026 年 12 月 27 日。历史曲线为固定快照，输入的采购价格仅影响测算。计算在浏览器内完成，保存的参数仅供本机当前浏览器使用。</p>
 </section>
 <footer>人民币计价，海外显卡行情单独标注美元。购买或调用前请核对最新报价。</footer>
 </main>
@@ -329,7 +332,7 @@ const num=(x,d=0)=>Number.isFinite(x)?x.toLocaleString("zh-CN",{minimumFractionD
 const cash=(x,d=2)=>Number.isFinite(x)?"¥"+num(x,d):"—";
 const models=[["万相 2.6 Flash 无声",.75],["万相 2.6 Flash 有声",1.5],["万相 2.7",3],["可灵 3.0 无声",3],["Seedance 2.6 Flash",3.02],["Seedance 2.0 Fast",4],["自定义",1]];
 const config={
- n:["每月成片",52,0,5000,1,"条"],sec:["每条新增 AI 画面",25,5,180,5,"秒"],
+ n:["每月成片",52,0,5000,1,"条"],sec:["每条新增 AI 画面",25,1,180,1,"秒"],
  online:["线上生成次数",3,1,100,.1,"次/段"],local:["开源生成次数",3,1,100,.1,"次/段"],ref:["真人参考生成次数",3,1,100,.1,"次/段"],cost:["普通镜头单价",.75,0,5000,.01,"元/5秒"],refprice:["参考生视频单价",.15,0,100,.01,"元/秒"],input:["每次参考输入",5,0,5,1,"秒"],budget:["单条目标成本",10,0,10000,.1,"元"],same:["共同成本",0,0,50000,.01,"元/条"],
  rate:["4090 租金",1.88,0,1000,.01,"元/时"],boot:["额外开机时间",20,0,1000,1,"%"],disk:["额外存储等",0,0,20000,.01,"元/月"],labor:["人工时薪",50,0,2000,.1,"元/时"],rt:["租卡多花时间",0,0,1000,.1,"分/条"],lt:["本地多花时间",0,0,1000,.1,"分/条"],
  gpuA:["3090 单卡价",9300,0,900000,1,"元"],gpuB:["4090 单卡价",25250,0,900000,1,"元"],pc:["其他整机配件",6500,0,200000,1,"元"],life:["摊销期",36,1,120,1,"月"],res:["整机残值率",0,0,100,1,"%"],maint:["维修与待机预留",50,0,20000,.1,"元/月"],electric:["电价",.8,0,100,.01,"元/度"],wa:["3090 整机功率",450,0,5000,1,"瓦"],wb:["4090 整机功率",550,0,5000,1,"瓦"],
@@ -345,7 +348,7 @@ try{
  if(data&&Object.keys(config).every(k=>valid(k,data[k]))&&["a","b"].includes(data.gpu)&&models[data.model]&&Number.isInteger(data.model)&&Array.isArray(data.marks)&&data.marks.every(m=>Number.isInteger(m)&&m>=0&&m<data.sec/5)){for(const k of Object.keys(config))s[k]=data[k];Object.assign(s,{marks:[...new Set(data.marks)],model:data.model,gpu:data.gpu})}
 }catch{}
 function solve(p=s,sec=p.sec){
- const n=p.n,segments=sec/5,ref=p.marks.filter(i=>i<segments).length,normal=segments-ref;
+ const n=p.n,segments=Math.ceil(sec/5),ref=p.marks.filter(i=>i<segments).length,normal=segments-ref;
  const locked=ref*p.ref*(5+p.input)*p.refprice,common=locked+p.same;
  const calls=normal*p.local;
  const shared={cap:Infinity,fixed:0,invest:0,ops:0,dep:0};
@@ -380,8 +383,8 @@ function payback(card,alt,n){
  const monthly=alt.month-card.ops-card.v*n;
  if(!card.ok)return "机时不足";
  if(!n)return "暂无产量";
- if(monthly<=1e-8)return "无法回收";
  if(!card.invest)return "无需购机";
+ if(monthly<=1e-8)return "无法回收";
  return `${num(card.invest/monthly,1)} 个月`;
 }
 function box(k){
@@ -415,7 +418,7 @@ function edit(e){
  else if(config[k]){
   if(!valid(k,v))return validate();s[k]=v;
   if(k==="cost"){s.model=models.length-1;$("model").value=s.model}
-  if(k==="sec"){s.marks=s.marks.filter(i=>i<v/5);$("refCount").value=s.marks.length}
+  if(k==="sec"){$("refCount").value=s.marks.filter(i=>i<v/5).length}
  }else return;
  refresh();
 }
@@ -430,11 +433,11 @@ function dot(c){return `<i class="spot" style="--c:${c}"></i>`}
 function sync(q){
  $("qty").max=Math.max(200,Math.ceil(q.n/100)*100);$("qty").value=q.n;
  $("perweek").textContent="平均每周 "+num(q.n*12/52,1)+" 条，按全年 52 周折算";
- $("refCount").max=s.sec/5;
+ $("refCount").max=Math.ceil(s.sec/5);
  if(document.activeElement!==$("refCount"))$("refCount").value=q.ref;
  document.querySelectorAll("[data-sec]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.sec)===s.sec));
  document.querySelectorAll("[data-gpu]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.gpu===s.gpu));
- $("modelnote").textContent=s.model===6?"可填实际账单上每生成 5 秒的平均费用。":s.model>=4?"采用火山方舟 16∶9、无视频输入的 5 秒参考原价，实际按用量计费。":"采用百炼北京 720p 档原价。修改单价后切换到自定义。";
+ $("modelnote").textContent=s.model===6?"可填实际账单上每生成 5 秒的平均费用。":s.model>=4?"采用火山方舟 16∶9、无视频输入的 5 秒参考原价，实际按用量计费。":"百炼北京 720p 原价，单价可自定义。";
 }
 let filmState="",live;
 function refresh(){
@@ -445,13 +448,13 @@ function refresh(){
  $("mobileResult").innerHTML=n?`${w.label}　<b>${cash(w.month,0)}</b> / 月`:"暂未安排成片";
  $("reco").textContent=!n?"本月没有计划出片":!normal?"全部镜头都保留在线上":bestName;
  $("saving").textContent=!n?"购机折旧及固定支出仍会发生。":`每月 ${n} 条，每条 ${cash(w.unit)}。`+(w===api?(normal?"线上调用已是当前可行方案中的最低费用。":"没有可转到开源模型的镜头。"):`比全用线上 API 每月省 ${cash(api.month-w.month)}。`);
- $("shotCount").textContent=`${s.sec} 秒 AI 画面，共 ${s.sec/5} 段`;
+ $("shotCount").textContent=`${s.sec} 秒 AI 画面，按 ${Math.ceil(s.sec/5)} 段计费`;
  const sig=s.sec+":"+s.marks.join(",");
- if(sig!==filmState){const scroll=$("film").scrollLeft,idx=document.activeElement?.dataset?.shot;$("film").innerHTML=Array.from({length:s.sec/5},(_,i)=>shot(i,s.marks.includes(i))).join("");$("film").scrollLeft=scroll;if(idx!==undefined)$("film").querySelector('[data-shot="'+idx+'"]')?.focus({preventScroll:true});filmState=sig}
+ if(sig!==filmState){const scroll=$("film").scrollLeft,idx=document.activeElement?.dataset?.shot;$("film").innerHTML=Array.from({length:Math.ceil(s.sec/5)},(_,i)=>shot(i,s.marks.includes(i))).join("");$("film").scrollLeft=scroll;if(idx!==undefined)$("film").querySelector('[data-shot="'+idx+'"]')?.focus({preventScroll:true});filmState=sig}
  $("legend").innerHTML=`<span>${dot(api.color)}首帧图生 ${normal*5} 秒</span><span>${dot(rent.color)}真人参考 ${ref*5} 秒</span>`;
  const high=Math.max(1,...q.all.map(j=>j.month));
  $("prices").innerHTML=`<div class="costRow"><span>方案</span><span></span><span>每月成本</span><span>每条均摊</span></div>`+q.all.map(j=>`<div class="costRow" style="--c:${j.color}"><span class="who">${j.label}${!j.ok?'<span class="pill warn">超产能</span>':n&&best.includes(j)?'<span class="pill">最低</span>':''}</span><span class="track"><i style="width:${100*j.month/high}%"></i></span><span class="cost" style="font-size:${high>=100000?14:18}px">${cash(j.month,0)}</span><span>${cash(j.unit)}</span></div>`).join("");
- const explain=ref?`每条保留 ${cash(q.locked)} 真人参考费。`:"";
+ const explain=(s.sec%5?"尾段按 5 秒计费。":"")+(ref?`每条保留 ${cash(q.locked)} 真人参考费。`:"");
  const mins=normal&&s.labor>0&&n>0?(api.month-rent.month)/n/s.labor*60:0;
  $("budgetLine").textContent=(n?`最低方案${w.unit<=s.budget+1e-8?"在":"超过"} ${cash(s.budget)} 的单条预算${w.unit<=s.budget+1e-8?"内":"，超出 "+cash(w.unit-s.budget)}。`:"")+explain+(mins>0&&w===rent?`租卡每条再多花 ${num(mins,1)} 分钟人工就会抵消相对 API 的节省。`:"")+(!a.ok||!b.ok?"超产能方案仅列理论成本，不参与推荐。":"");
  $("detail").innerHTML=`<div class="tablewrap"><table class="smalltable"><thead><tr><th>月费用（元）</th>${q.all.map(j=>`<th>${j.label}</th>`).join("")}</tr></thead><tbody>${[
@@ -460,10 +463,10 @@ function refresh(){
  ].map(([name,vals])=>table([name,...vals.map(v=>num(v,2))])).join("")}</tbody></table></div><p class="note">每月普通镜头在线生成 ${num(normal*n*s.online,1)} 次，换成开源模型生成 ${num(normal*n*s.local,1)} 次。租卡计费 ${num(rent.run*n,1)} 小时。真人参考每次计 ${s.input+5} 秒。</p>`;
  const at=threshold(c,api),rt=threshold(c,rent);
  const metric=(label,value,unit)=>`<div><small>${label}</small><b>${value}</b><em>${unit}</em></div>`;
- $("kpis").innerHTML=metric("比线上 API 省",at>0?num(at):"—",at>0?"条起":"")+metric("单卡每月上限",Number.isFinite(c.cap)?num(c.cap):"—",normal?"条":"")+metric("对比 API 回本",payback(c,api,n).replace(" 个月",""),payback(c,api,n).endsWith("个月")?"个月":"");
+ $("kpis").innerHTML=metric("比线上 API 省",at>c.cap?"超产能":at>0?num(at):"—",at>0&&at<=c.cap?"条起":"")+metric("单卡每月上限",Number.isFinite(c.cap)?num(c.cap):"—",normal?"条":"")+metric("对比 API 回本",payback(c,api,n).replace(" 个月",""),payback(c,api,n).endsWith("个月")?"个月":"");
  $("ckey").innerHTML=[api,rent,c].map(j=>`<span>${dot(j.color)}${j.label}</span>`).join("")+"<span>虚线为超产能估算</span>";
- $("capacity").textContent=!normal?"所有画面都走参考 API，买卡不能替代现有费用。":`相对线上 API，${c.label} ${crossing(c,api)}${at>0&&at<=c.cap?"更省":""}。相对租卡，${rt>c.cap?"理论上要做到每月 "+num(rt)+" 条，超出单卡产能":rt>0&&c.cap>0?`从每月 ${rt} 条开始更省`:crossing(c,rent)}。`;
- $("pay").textContent=`${c.label} 含主机投入 ${cash(c.invest,0)}，每月折旧及维护 ${cash(c.fixed)}。当前用量需 ${num(c.run*n,1)} 小时，${c.ok?"可用":"超过每月可用"} ${num(s.hours)} 小时。`+(c.ok&&normal&&n?`对比租卡的现金回本期为${payback(c,rent,n)}。`:"");
+ $("capacity").textContent=!normal?"所有画面都走参考 API，买卡不能替代现有费用。":`与线上 API 相比，${at>0&&at<=c.cap?`每月做 ${at===c.cap?num(at):num(at)+"–"+num(c.cap)} 条时，${c.label} 更省`:at>c.cap?"理论上要做到每月 "+num(at)+" 条才省钱，单卡机时不足":"当前参数下买卡没有成本优势"}。与租卡相比，${rt>c.cap?"理论上要做到每月 "+num(rt)+" 条才省钱，超出单卡产能":rt>0&&c.cap>0?`每月 ${num(rt)}–${num(c.cap)} 条时买卡更省`:rt<0&&c.cap>0?`每月不超过 ${num(Math.min(-rt,c.cap))} 条时买卡更省`:"买卡没有成本优势"}。`;
+ $("pay").textContent=`${c.label} 含主机投入 ${cash(c.invest,0)}，每月折旧及维护 ${cash(c.fixed)}。当前用量需 ${num(c.run*n,1)} 小时，${c.ok?"可用":"超过每月可用"} ${num(s.hours)} 小时。`+(c.ok&&normal&&n?`按当前月产量，${payback(c,rent,n).endsWith("个月")?"对比租卡需 "+payback(c,rent,n)+" 回本":"对比租卡"+payback(c,rent,n)}。`:"");
  $("scoped").textContent=`按每月 ${n} 条比较，单位为元/月。缩短片长时从末尾截取，新增段默认用首帧图生。`;
  $("bands").innerHTML=[...new Set([20,25,30,s.sec])].sort((x,y)=>x-y).map(t=>{const g=solve(s,t);return table([t+" 秒",...g.all.map(j=>j.ok?num(j.month,2):'<span class="warn">超产能</span>'),crossing(g.a,g.api,true),crossing(g.b,g.api,true)],s.sec===t?"active":"")}).join("");
  $("bandNote").textContent="最后两列给出本地单卡费用首次低于 API 的月产量。超上限时括号内为理论值。";
@@ -480,12 +483,12 @@ function draw(q){
  const prefer=Math.max(10,q.n*1.55,Math.min(Math.max(0,point)*1.25,Math.max(100,q.n*2.6)),Number.isFinite(c.cap)?Math.min(c.cap*1.25,Math.max(50,2*q.n)):0);
  const step=prefer<=30?1:prefer<=150?5:prefer<500?10:100;
  const maxX=Math.ceil(prefer/step)*step,series=[q.api,q.rent,c];
- const maxY=Math.max(1,...series.map(t=>t.fixed+t.v*maxX))*1.08;
+ const topCost=Math.max(1,...series.map(t=>t.fixed+t.v*maxX))*1.06,unit=10**(Math.floor(Math.log10(topCost/4))-1),maxY=4*unit*Math.ceil(topCost/(4*unit));
  const x=a=>L+a/maxX*(w-L-R),y=b=>B-b/maxY*(B-T),Y=(j,i)=>y(j.fixed+j.v*i);
  view={x,y,w,h,L,R,B,T,maxX,series};
  const line=(x1,y1,x2,y2,stroke,width=1,dash="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
  const txt=(x,y,v,anchor="middle",color="#506874",size=12)=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}">${v}</text>`;
- const short=v=>v>=10000?num(v/1e4,v>=1e5?0:1)+"万":num(v,maxY<10?1:0);
+ const short=v=>v>=1e8?num(v/1e8,1)+"亿":v>=10000?num(v/1e4,v>=1e5?0:1)+"万":num(v,maxY<40?1:0);
  let html="";
  if(c.cap<maxX)html+=`<rect x="${x(c.cap)}" y="${T}" width="${w-R-x(c.cap)}" height="${B-T}" fill="#fbf4ef"/>`;
  const nGrid=w<450?4:5;
@@ -498,7 +501,7 @@ function draw(q){
  const equal=c.fixed/(q.api.v-c.v);
  if(equal>0&&equal<maxX&&equal<=c.cap){
   const px=x(equal),py=Y(c,equal);html+=`<circle cx="${px}" cy="${py}" r="5.1" fill="#fff" stroke="${c.color}" stroke-width="2.5"/>`;
-  if(w>330){const side=px>w-90?-1:1;html+=line(px,py-7,px,py-19,c.color)+txt(px+side*4,py-20,"平衡 "+num(equal,1),side>0?"start":"end",c.color,12)}
+  if(w>290){const side=px>w-100?-1:1,dy=py<60?25:-23;html+=line(px,py+Math.sign(dy)*7,px,py+dy*.85,c.color)+`<text font-size="12" stroke="white" stroke-width="3" paint-order="stroke" fill="${c.color}" text-anchor="${side>0?"start":"end"}" x="${px+side*2}" y="${py+dy}">平衡 ${num(equal,1)}</text>`}
  }
  html+=`<line id="hoverline" y1="${T}" y2="${B}" stroke="#172f3b" stroke-width="1" visibility="hidden"/>`;
  svg.setAttribute("viewBox",`0 0 ${w} ${h}`);svg.innerHTML=html;$("tip").hidden=true;
@@ -513,7 +516,7 @@ function probe(evt){
  const marker=$("hoverline");marker.setAttribute("x1",x(i));marker.setAttribute("x2",x(i));marker.setAttribute("visibility","visible")
 }
 function download(){
- const data=[["AI 视频成本测算","人民币","报价快照 2026-12-27"],["项目","数值","单位"],["普通镜头线上模型",models[s.model][0]],["真人参考段序号",s.marks.map(i=>i+1).join(" / ")||"无"],...Object.keys(config).map(k=>[config[k][0],s[k],config[k][5]]),[],["方案","月成本","单条均摊","购置费","每月固定费","每条变动费","机时","可行性","比 API 省的月产量","比租卡省的月产量","相对 API 回本"],...live.all.map(j=>[j.label,j.month.toFixed(2),live.n?j.unit.toFixed(2):"无产量",j.invest,j.fixed.toFixed(2),j.v.toFixed(4),((j.run||0)*s.n).toFixed(2),j.ok?"可行":"超单卡上限，仅作参考",...([live.a,live.b].includes(j)?[crossing(j,live.api),crossing(j,live.rent),payback(j,live.api,s.n)]:[])]),[],["新增 AI 秒数","全 API","租 4090","购 3090","购 4090"],...[20,25,30].map(d=>[d,...solve(s,d).all.map(j=>j.ok?j.month.toFixed(2):"超产能")])];
+ const data=[["AI 视频成本测算","人民币","报价快照 2026-12-27"],["项目","数值","单位"],["普通镜头线上模型",models[s.model][0]],["真人参考段序号",s.marks.filter(i=>i<s.sec/5).map(i=>i+1).join(" / ")||"无"],...Object.keys(config).map(k=>[config[k][0],s[k],config[k][5]]),[],["方案","月成本","单条均摊","购置费","每月固定费","每条变动费","机时","可行性","比 API 省的月产量","比租卡省的月产量","相对 API 回本"],...live.all.map(j=>[j.label,j.month.toFixed(2),live.n?j.unit.toFixed(2):"无产量",j.invest,j.fixed.toFixed(2),j.v.toFixed(4),((j.run||0)*s.n).toFixed(2),j.ok?"可行":"超单卡上限，仅作参考",...([live.a,live.b].includes(j)?[crossing(j,live.api),crossing(j,live.rent),payback(j,live.api,s.n)]:[])]),[],["新增 AI 秒数","全 API","租 4090","购 3090","购 4090"],...[20,25,30].map(d=>[d,...solve(s,d).all.map(j=>j.ok?j.month.toFixed(2):"超产能")])];
  const link=document.createElement("a");link.href=URL.createObjectURL(new Blob(["\uFEFF"+data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));link.download="视频成本测算.csv";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 controls();
@@ -522,7 +525,7 @@ document.addEventListener("click",ev=>{
  const btn=ev.target.closest("button");if(!btn)return;
  const d=btn.dataset;
  if(d.act==="reset"){s=initial();try{localStorage.removeItem(key)}catch{}controls();document.querySelector(".params").scrollTop=0;toast("已恢复默认参数")}
- else if(d.act==="save"){if(!validate())return toast("请先修正标红的数值");try{localStorage.setItem(key,JSON.stringify(s));toast("已保存，下次在此浏览器中自动恢复")}catch{toast("浏览器未允许本地存储，请导出测算")};return}
+ else if(d.act==="save"){if(!validate())return toast("请先修正标红的数值");try{localStorage.setItem(key,JSON.stringify({...s,marks:s.marks.filter(i=>i<s.sec/5)}));toast("已保存，下次在此浏览器中自动恢复")}catch{toast("浏览器未允许本地存储，请导出测算")};return}
  else if(d.act==="csv"){if(!validate())return toast("请先修正标红的数值");download();return}
  else if(d.sec){s.sec=Number(d.sec);s.marks=s.marks.filter(i=>i<s.sec/5);$("sec").value=s.sec}
  else if(d.gpu)s.gpu=d.gpu;
